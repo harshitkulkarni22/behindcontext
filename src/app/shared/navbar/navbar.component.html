@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <a class="brand" routerLink="/" aria-label="BehindContext home">
+    <img src="/assets/logo.svg" alt="BehindContext" class="bc-logo" />
+    <span>BehindContext</span>
+  </a>
+
+  <ul class="menu">
+    <li class="products-menu" [class.open]="isProductsOpen">
+      <a href="#" class="products-trigger" (click)="toggleProducts(); $event.preventDefault()">Products ▾</a>
+      <div class="dropdown">
+        <a routerLink="/hire-x" class="dropdown-item" (click)="closeProducts()">
+          <div class="dropdown-item-content">
+            <strong>Hire-X</strong>
+            <span>AI resume screening</span>
+          </div>
+        </a>
+      </div>
+    </li>
+    <li><a routerLink="/">Solutions</a></li>
+    <li><a routerLink="/">Company</a></li>
+    <li><button class="contact-btn">Contact</button></li>
+  </ul>
+</nav>

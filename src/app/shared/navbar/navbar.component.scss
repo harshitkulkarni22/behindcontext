@@ -1,0 +1,156 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.25rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: transparent;
+  color: var(--text-main);
+  z-index: 1000;
+
+  @media (max-width: 768px) {
+    padding: 1rem 1.5rem;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+
+  span {
+    color: var(--text-main);
+  }
+
+  .bc-logo {
+    width: 40px;
+    height: 40px;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 2px 8px rgba(255, 107, 157, 0.3));
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  font-family: 'JetBrains Mono', monospace;
+  align-items: center;
+
+  li {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--text-main);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .products-menu {
+    position: relative;
+
+    .products-trigger {
+      cursor: pointer;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      min-width: 240px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(107, 127, 215, 0.2);
+      box-shadow: 0 8px 30px rgba(107, 127, 215, 0.15);
+      backdrop-filter: blur(20px);
+      border-radius: 12px;
+      padding: 0.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      z-index: 1001;
+
+      .dropdown-item {
+        display: block;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        transition: background 0.2s ease;
+        text-decoration: none;
+
+        &:hover {
+          background: rgba(107, 127, 215, 0.15);
+        }
+
+        .dropdown-item-content {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+
+          strong {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+          }
+
+          span {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+          }
+        }
+      }
+    }
+
+    &.open .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  .contact-btn {
+    padding: 0.55rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-1px);
+    }
+  }
+}
