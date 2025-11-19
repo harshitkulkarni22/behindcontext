@@ -1,34 +1,19 @@
-<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+<svg width="48" height="48" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="logoGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#6b7fd7;stop-opacity:1" />
       <stop offset="100%" style="stop-color:#8b9eff;stop-opacity:1" />
     </linearGradient>
-    <linearGradient id="logoGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#8b9eff;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#c8a8e9;stop-opacity:1" />
-    </linearGradient>
-    <filter id="shadow">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.2"/>
-    </filter>
   </defs>
   
-  <!-- Back context - "behind" (darker, pushed back) -->
-  <g transform="translate(2, 4)">
-    <rect x="0" y="0" width="32" height="32" rx="7" fill="url(#logoGradient1)" opacity="0.85" filter="url(#shadow)"/>
-    <!-- Context lines on back layer -->
-    <line x1="6" y1="10" x2="26" y2="10" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="6" y1="16" x2="26" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="6" y1="22" x2="26" y2="22" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
-  </g>
-  
-  <!-- Front context - "context" (lighter, on top) -->
-  <g transform="translate(6, 2)">
-    <rect x="0" y="0" width="32" height="32" rx="7" fill="url(#logoGradient2)" opacity="0.95"/>
-    <!-- Context lines on front layer -->
-    <line x1="6" y1="10" x2="26" y2="10" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="6" y1="16" x2="26" y2="16" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="6" y1="22" x2="26" y2="22" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
-  </g>
+  <!-- Plain cloud with crisp borders -->
+  <!-- Main cloud body -->
+  <ellipse cx="22" cy="26" rx="14" ry="9" fill="url(#cloudGradient)"/>
+  <!-- Left puff -->
+  <ellipse cx="10" cy="24" rx="7" ry="7" fill="url(#cloudGradient)"/>
+  <!-- Right puff -->
+  <ellipse cx="34" cy="24" rx="7" ry="7" fill="url(#cloudGradient)"/>
+  <!-- Top puff -->
+  <ellipse cx="22" cy="18" rx="10" ry="7" fill="url(#cloudGradient)"/>
 </svg>
 
