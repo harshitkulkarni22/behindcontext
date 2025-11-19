@@ -1,5 +1,5 @@
-<app-navbar></app-navbar>
+<app-navbar *ngIf="showNavbar"></app-navbar>
 
-<main class="container">
+<main class="container" [class.no-navbar]="!showNavbar">
   <router-outlet></router-outlet>
 </main>

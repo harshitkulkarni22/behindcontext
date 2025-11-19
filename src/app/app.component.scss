@@ -5,4 +5,11 @@
 main {
   padding-top: 120px;
   padding-bottom: 4rem;
+
+  &.no-navbar {
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
 }

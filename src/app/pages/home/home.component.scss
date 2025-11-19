@@ -10,25 +10,50 @@
 
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   padding: 9rem 0 3rem;
   text-align: left;
   color: var(--text-main);
   font-family: 'JetBrains Mono', monospace;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    background: 
+      linear-gradient(90deg, 
+        rgba(107, 127, 215, 0.15) 0%, 
+        rgba(139, 158, 255, 0.12) 25%,
+        rgba(200, 168, 233, 0.1) 50%,
+        rgba(139, 158, 255, 0.12) 75%,
+        rgba(107, 127, 215, 0.15) 100%
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 
   .terminal-window {
     max-width: 900px;
     margin: 0 auto;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(26, 26, 26, 0.95);
     border: 1px solid rgba(107, 127, 215, 0.3);
     border-radius: 12px;
-    box-shadow: 0 20px 60px rgba(107, 127, 215, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     overflow: hidden;
     animation: fadeIn 0.9s ease forwards;
   }
 
   .terminal-header {
-    background: rgba(240, 244, 255, 0.8);
+    background: rgba(20, 20, 20, 0.9);
     padding: 0.75rem 1rem;
     display: flex;
     align-items: center;
@@ -211,3 +236,14 @@
     transform: translateY(0);
   }
 }
+
+[data-theme="light"] .hero .terminal-window {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(107, 127, 215, 0.3);
+  box-shadow: 0 20px 60px rgba(107, 127, 215, 0.15);
+}
+
+[data-theme="light"] .hero .terminal-header {
+  background: rgba(240, 244, 255, 0.9);
+}
+

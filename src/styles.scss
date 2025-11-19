@@ -1,6 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
+  color-scheme: dark;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #0f0f0f;
+  --text-main: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --accent: #6b7fd7;
+  --accent-light: #8b9eff;
+  --accent-pink: #e8b4d9;
+  --accent-lavender: #c8a8e9;
+  --accent-blue: #a8d5e2;
+  --terminal-green: #4ade80;
+  --terminal-cyan: #22d3ee;
+  --terminal-prompt: #6b7fd7;
+  --logo-dark: #ffffff;
+}
+
+[data-theme="light"] {
   color-scheme: light;
   --bg-primary: #f8f9ff;
   --bg-secondary: #ffffff;
@@ -19,6 +38,25 @@
   --logo-dark: #0a1a33;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #0f0f0f;
+  --text-main: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --accent: #6b7fd7;
+  --accent-light: #8b9eff;
+  --accent-pink: #e8b4d9;
+  --accent-lavender: #c8a8e9;
+  --accent-blue: #a8d5e2;
+  --terminal-green: #4ade80;
+  --terminal-cyan: #22d3ee;
+  --terminal-prompt: #6b7fd7;
+  --logo-dark: #ffffff;
+}
+
 *,
 *::before,
 *::after {
@@ -34,12 +72,78 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'JetBrains Mono', 'Courier New', monospace;
-  background: linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 50%, #fff0f8 100%);
+  background: var(--bg-primary);
   background-attachment: fixed;
+  background-size: 100% 100%;
   color: var(--text-main);
   line-height: 1.6;
   min-height: 100vh;
   font-size: 15px;
+  position: relative;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="dark"] body {
+  background: #0a0a12;
+  background-image: 
+    linear-gradient(135deg, 
+      #0a0a12 0%, 
+      #1a0f1f 25%,
+      #0f0f1a 50%,
+      #1a0f1f 75%,
+      #0a0a12 100%
+    ),
+    linear-gradient(90deg, 
+      rgba(107, 127, 215, 0.15) 0%, 
+      rgba(139, 158, 255, 0.12) 25%,
+      rgba(200, 168, 233, 0.1) 50%,
+      rgba(139, 158, 255, 0.12) 75%,
+      rgba(107, 127, 215, 0.15) 100%
+    );
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(107, 127, 215, 0.02) 2px,
+        rgba(107, 127, 215, 0.02) 4px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+[data-theme="light"] body {
+  background: linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 50%, #fff0f8 100%);
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(107, 127, 215, 0.02) 2px,
+        rgba(107, 127, 215, 0.02) 4px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
 .container {

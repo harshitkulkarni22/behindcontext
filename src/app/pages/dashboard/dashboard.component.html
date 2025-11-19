@@ -1,0 +1,163 @@
+<div class="dashboard-container">
+  <section class="hero">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-title">hire-x@dashboard:~</div>
+        <div class="user-info-header">
+          <img *ngIf="user?.picture" [src]="user.picture" alt="Profile" class="user-avatar-small">
+          <span class="user-name-small">{{ user?.full_name || 'User' }}</span>
+          <button class="logout-btn-small" (click)="logout()">exit</button>
+        </div>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-line">
+          <span class="prompt">$</span>
+          <span class="command">cat welcome.txt</span>
+        </div>
+        <div class="terminal-output">
+          <p class="eyebrow">HIRE-X DASHBOARD</p>
+          <h1>
+            AI Resume Screening<br>
+            <span class="highlight">Terminal Interface</span>
+          </h1>
+          <p class="sub">
+            Upload job requirements and candidate resumes.<br>
+            Our AI will analyze and find the <strong class="code">perfect matches</strong>.
+          </p>
+        </div>
+
+        <div class="terminal-line">
+          <span class="prompt">$</span>
+          <span class="command">./input --job-description</span>
+        </div>
+        <div class="form-section terminal-form">
+          <label for="roles" class="terminal-label">
+            <span class="prompt">></span>
+            <span>Job Description & Requirements</span>
+          </label>
+          <textarea
+            id="roles"
+            [(ngModel)]="rolesAndResponsibilities"
+            placeholder="Paste job description here...
+• Job title and department
+• Required skills and qualifications
+• Years of experience needed
+• Responsibilities and duties
+• Education requirements"
+            rows="10"
+            class="terminal-textarea"></textarea>
+        </div>
+
+        <div class="terminal-line">
+          <span class="prompt">$</span>
+          <span class="command">./upload --resumes</span>
+        </div>
+        <div class="form-section terminal-form">
+          <label for="resume-upload" class="terminal-label">
+            <span class="prompt">></span>
+            <span>Upload Candidate Resumes</span>
+          </label>
+          <div class="terminal-upload-area">
+            <input
+              type="file"
+              id="resume-upload"
+              multiple
+              accept=".pdf,.doc,.docx,.txt"
+              (change)="onFileSelected($event)"
+              class="file-input">
+            <label for="resume-upload" class="terminal-upload-label">
+              <div class="upload-icon">📄</div>
+              <div class="upload-content">
+                <span class="upload-text">Click to upload or drag & drop</span>
+                <span class="upload-hint">PDF, DOC, DOCX, TXT files</span>
+              </div>
+            </label>
+          </div>
+
+          <div *ngIf="uploadedResumes.length > 0" class="terminal-file-list">
+            <div *ngFor="let file of uploadedResumes; let i = index" class="terminal-file-item">
+              <span class="file-prefix">[FILE]</span>
+              <span class="file-name">{{ file.name }}</span>
+              <span class="file-size">({{ (file.size / 1024).toFixed(1) }}KB)</span>
+              <button class="terminal-remove-btn" (click)="removeResume(i)" title="Remove">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal-line">
+          <span class="prompt">$</span>
+          <span class="command typing">./analyze --ai=gemini-2.0</span>
+          <span class="cursor" *ngIf="!isProcessing">█</span>
+        </div>
+        <div class="action-section terminal-action">
+          <button
+            class="terminal-btn"
+            (click)="processResumes()"
+            [disabled]="isProcessing || !rolesAndResponsibilities.trim() || uploadedResumes.length === 0">
+            <span *ngIf="!isProcessing" class="btn-content">
+              <span class="btn-prefix">[RUN]</span>
+              Analyze Resumes with AI (Gemini 2.0)
+            </span>
+            <span *ngIf="isProcessing" class="btn-content">
+              <span class="btn-prefix">[PROCESSING]</span>
+              Analyzing with AI...
+              <span class="spinner-dots">
+                <span>.</span><span>.</span><span>.</span>
+              </span>
+            </span>
+          </button>
+          <p class="terminal-hint" *ngIf="!isProcessing && rolesAndResponsibilities.trim() && uploadedResumes.length > 0">
+            > Ready to analyze {{ uploadedResumes.length }} resume{{ uploadedResumes.length > 1 ? 's' : '' }}
+          </p>
+        </div>
+
+        <div *ngIf="error" class="terminal-error">
+          <span class="error-prefix">[ERROR]</span>
+          {{ error }}
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="results" class="results-terminal">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="terminal-title">analysis-results@hire-x:~</div>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="prompt">$</span>
+            <span class="command">cat results.json</span>
+          </div>
+          <div class="terminal-output">
+            <p class="eyebrow">ANALYSIS RESULTS</p>
+            <div class="candidates-list-terminal">
+              <div *ngFor="let candidate of results.candidates" class="candidate-terminal-card">
+                <div class="candidate-terminal-header">
+                  <h3 class="candidate-name">{{ candidate.name || 'Unknown Candidate' }}</h3>
+                  <span class="score-badge">MATCH: {{ candidate.score }}%</span>
+                </div>
+                <div class="candidate-terminal-info">
+                  <span class="info-prefix">[EMAIL]</span>
+                  <span>{{ candidate.email || 'Not provided' }}</span>
+                </div>
+                <div class="match-reasons-terminal">
+                  <div class="reasons-header">
+                    <span class="prompt">></span>
+                    <span>Match Reasons:</span>
+                  </div>
+                  <ul class="terminal-list">
+                    <li *ngFor="let reason of candidate.match_reasons">
+                      <span class="list-prefix">•</span>
+                      {{ reason }}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
