@@ -1,0 +1,131 @@
+<section class="product-info-page">
+  <!-- Animated Background Waves -->
+  <div class="background-waves">
+    <svg class="bg-waves-svg" viewBox="-200 0 2880 1080" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="productWaveGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#1e40af;stop-opacity:0.15" />
+          <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.12" />
+          <stop offset="100%" style="stop-color:#2563eb;stop-opacity:0.1" />
+        </linearGradient>
+        <linearGradient id="productWaveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#2563eb;stop-opacity:0.1" />
+          <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.12" />
+          <stop offset="100%" style="stop-color:#1e40af;stop-opacity:0.15" />
+        </linearGradient>
+      </defs>
+      <path class="bg-wave bg-wave-1" d="M-200,300 Q280,200 760,300 T1720,300 T2680,300 L2680,1080 L-200,1080 Z" fill="url(#productWaveGradient1)"/>
+      <path class="bg-wave bg-wave-2" d="M-200,400 Q280,300 760,400 T1720,400 T2680,400 L2680,1080 L-200,1080 Z" fill="url(#productWaveGradient2)"/>
+      <path class="bg-wave bg-wave-3" d="M-200,500 Q280,400 760,500 T1720,500 T2680,500 L2680,1080 L-200,1080 Z" fill="url(#productWaveGradient1)"/>
+    </svg>
+  </div>
+
+  <div class="product-info-container">
+    <!-- Header -->
+    <div class="product-header">
+      <p class="eyebrow">PRODUCT</p>
+      <h1 class="product-title">
+        Bring Your Own Knowledge
+      </h1>
+      <p class="product-tagline">
+        Leave the bot to us
+      </p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="product-content">
+      <div class="content-card hero-card">
+        <div class="hero-content-wrapper">
+          <h2 class="content-title">Your Data, Your Control</h2>
+          <p class="content-description">
+            Create intelligent chatbots powered entirely by your own knowledge base. Upload your documents, 
+            customize your assistant, and deploy to your website with a simple code snippet. 
+            We handle the AI—you keep control of your data.
+          </p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h2 class="content-title">How It Works</h2>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div class="feature-content">
+              <h3>Upload Your Knowledge</h3>
+              <p>Upload documents, PDFs, or provide URLs. Your data is processed and indexed securely with enterprise-grade encryption.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <div class="feature-content">
+              <h3>Train Your Bot</h3>
+              <p>Our advanced AI learns from your content to provide accurate, context-aware responses that understand your business domain.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="9" y1="9" x2="15" y2="9"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <div class="feature-content">
+              <h3>Customize & Deploy</h3>
+              <p>Personalize your chatbot's appearance, behavior, and responses. Deploy to your website with a single line of code—no technical expertise required.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benefits Section -->
+      <div class="content-card">
+        <h2 class="content-title">Key Benefits</h2>
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-icon">🔒</div>
+            <h4>Secure & Private</h4>
+            <p>Your data stays yours. Enterprise-grade security with full control over your information.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">⚡</div>
+            <h4>Lightning Fast</h4>
+            <p>Get responses in milliseconds. Powered by cutting-edge AI technology for instant answers.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">📈</div>
+            <h4>Scalable</h4>
+            <p>Grows with your business. Handle thousands of conversations simultaneously without breaking a sweat.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🎯</div>
+            <h4>Accurate</h4>
+            <p>Context-aware responses that understand your business domain and provide relevant information.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <button class="early-access-btn" (click)="requestEarlyAccess()">
+        <span>Early Access</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>

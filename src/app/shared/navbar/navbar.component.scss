@@ -1,20 +1,81 @@
 .navbar {
   position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   width: 100%;
-  padding: 1.25rem 3rem;
+  padding: 1.5rem 2rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  backdrop-filter: blur(10px);
   background: transparent;
   color: var(--text-main);
   z-index: 1000;
-  transition: background 0.3s ease, border-color 0.3s ease;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  overflow: visible;
+
+  &.scrolled {
+    background: transparent;
+    padding: 0.75rem 2rem;
+  }
 
   @media (max-width: 768px) {
-    padding: 1rem 1.5rem;
+    padding: 1rem 1rem;
+
+    &.scrolled {
+      padding: 0.5rem 1rem;
+    }
   }
+}
+
+.navbar-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  pointer-events: auto;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+  width: 100%;
+  max-width: 1400px;
+}
+
+// When NOT scrolled - container is transparent, menu has its own capsule
+.navbar:not(.scrolled) .navbar-container {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 2rem !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+}
+
+// When scrolled - entire container becomes a single capsule
+.navbar.scrolled .navbar-container {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  max-width: 90vw !important;
+  min-width: 0 !important;
+  background: rgba(0, 0, 0, 0.98) !important;
+  backdrop-filter: blur(20px) !important;
+  border-radius: 50px !important;
+  border: 3px solid #ffffff !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 
+              0 0 0 1px rgba(255, 255, 255, 0.3) inset,
+              0 0 30px rgba(255, 255, 255, 0.15) !important;
+  padding: 0.5rem 1.5rem !important;
+  gap: 0.75rem !important;
+  overflow: hidden !important;
+  margin: 0 auto !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transform: translateZ(0); // Force GPU acceleration
 }
 
 .brand {
@@ -22,61 +83,181 @@
   align-items: center;
   gap: 12px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   color: var(--text-main);
   text-decoration: none;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+
+  .navbar:not(.scrolled) & {
+    justify-self: start;
+    gap: 12px;
+    padding: 0.5rem 1rem;
+  }
+
+  .navbar.scrolled & {
+    justify-self: auto;
+    background: transparent;
+    padding: 0.25rem 0.5rem;
+    gap: 6px;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 200px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
 
   span {
     color: var(--text-main);
-  }
+    font-size: 1.4rem;
+    font-weight: 700;
+    transition: font-size 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
 
-  .bc-logo {
-    width: 48px;
-    height: 48px;
-    display: block;
-    transition: transform 0.2s ease;
-
-    &:hover {
-      transform: scale(1.05);
+    .navbar.scrolled & {
+      font-size: 0.9rem !important;
+      max-width: 120px;
+      display: inline-block;
     }
   }
 
-  span {
-    font-size: 1.4rem;
-    font-weight: 700;
+  .bc-logo {
+    width: 40px;
+    height: 40px;
+    display: block;
+    transition: all 0.3s ease;
+
+    .navbar.scrolled & {
+      width: 32px;
+      height: 32px;
+    }
+
+    &:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
   }
 }
 
 .menu {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0.75rem 1.5rem;
   display: flex;
-  gap: 1.2rem;
+  gap: 0.5rem;
   font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.02em;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
   align-items: center;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 50px;
+  border: 1px solid #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  justify-self: center;
 
   li {
     display: flex;
     align-items: center;
     position: relative;
+    flex-shrink: 0;
+    min-width: 0;
+    
+    .navbar.scrolled & {
+      flex-shrink: 1;
+    }
   }
 
   a {
     text-decoration: none;
     color: var(--text-main);
-    transition: color 0.2s ease;
+    transition: all 0.2s ease;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    position: relative;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    .navbar.scrolled & {
+      padding: 0.4rem 0.8rem !important;
+      font-size: 0.85rem !important;
+    }
 
     &:hover {
       color: var(--accent);
+      background: rgba(30, 64, 175, 0.08);
+      transform: translateY(-1px);
+
+      [data-theme="dark"] & {
+        background: rgba(30, 64, 175, 0.15);
+      }
+    }
+  }
+
+  button.contact-btn {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    position: relative;
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    outline: none;
+
+    .navbar.scrolled & {
+      padding: 0.4rem 0.8rem !important;
+      font-size: 0.85rem !important;
+      border-radius: 8px !important;
+    }
+
+    &:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(0);
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
     }
   }
 
   .products-menu {
     position: relative;
+    z-index: 1001;
 
     .products-trigger {
       cursor: pointer;
@@ -86,28 +267,49 @@
       position: absolute;
       top: calc(100% + 0.5rem);
       left: 0;
-      min-width: 240px;
-      background: rgba(26, 26, 26, 0.95);
-      border: 1px solid rgba(107, 127, 215, 0.3);
+      min-width: 280px;
+      background: rgba(0, 0, 0, 0.98);
+      border: 1px solid #ffffff;
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(20px);
-      border-radius: 12px;
-      padding: 0.5rem;
+      border-radius: 16px;
+      padding: 0.75rem;
       opacity: 0;
       visibility: hidden;
       transform: translateY(-8px);
-      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background 0.3s ease;
-      z-index: 1001;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 10001;
+      pointer-events: none;
+      display: block;
 
       .dropdown-item {
         display: block;
-        padding: 0.75rem 1rem;
-        border-radius: 8px;
-        transition: background 0.2s ease;
+        padding: 1rem 1.25rem;
+        border-radius: 12px;
+        transition: all 0.2s ease;
         text-decoration: none;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 3px;
+          background: #ffffff;
+          transform: scaleY(0);
+          transition: transform 0.2s ease;
+        }
 
         &:hover {
-          background: rgba(107, 127, 215, 0.15);
+          background: rgba(255, 255, 255, 0.1);
+          transform: translateX(4px);
+
+          &::before {
+            transform: scaleY(1);
+          }
         }
 
         .dropdown-item-content {
@@ -115,14 +317,32 @@
           flex-direction: column;
           gap: 0.25rem;
 
+          .dropdown-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+          }
+
           strong {
-            color: var(--text-main);
+            color: #ffffff;
             font-size: 0.95rem;
             font-weight: 600;
           }
 
-          span {
-            color: var(--text-secondary);
+          .beta-badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            background: #8b5cf6;
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+          }
+
+          span:not(.beta-badge) {
+            color: #e0e0e0;
             font-size: 0.85rem;
           }
         }
@@ -130,23 +350,60 @@
     }
 
     &.open .dropdown {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: translateY(0) !important;
+      z-index: 10001 !important;
+      display: block !important;
+      pointer-events: auto !important;
     }
+  }
+}
+
+// Ensure dropdown works when scrolled
+.navbar.scrolled .menu .products-menu {
+  position: relative !important;
+  z-index: 1001 !important;
+  
+  .dropdown {
+    position: absolute !important;
+    z-index: 10001 !important;
+    display: block !important;
+    pointer-events: none;
+  }
+  
+  &.open .dropdown {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    pointer-events: auto !important;
   }
 
   .login-link {
     color: var(--text-main);
     text-decoration: none;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    transition: all 0.2s;
-    font-family: 'JetBrains Mono', monospace;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    .navbar.scrolled & {
+      padding: 0.4rem 0.8rem !important;
+      font-size: 0.85rem !important;
+    }
 
     &:hover {
-      background: rgba(107, 127, 215, 0.1);
-      color: #6b7fd7;
+      color: var(--accent);
+      background: rgba(30, 64, 175, 0.08);
+      transform: translateY(-1px);
+
+      [data-theme="dark"] & {
+        background: rgba(30, 64, 175, 0.15);
+      }
     }
   }
 
@@ -154,25 +411,27 @@
     .signin-btn {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
       padding: 0.6rem 1.2rem;
-      background: linear-gradient(135deg, #6b7fd7 0%, #8b9eff 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
       color: white;
       text-decoration: none;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
       font-weight: 600;
-      transition: all 0.2s;
-      box-shadow: 0 2px 8px rgba(107, 127, 215, 0.3);
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+      border: none;
 
       svg {
-        width: 18px;
-        height: 18px;
+        width: 16px;
+        height: 16px;
       }
 
       &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(107, 127, 215, 0.4);
+        box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
       }
 
       &:active {
@@ -181,66 +440,113 @@
     }
   }
 
-  .contact-btn {
-    padding: 0.55rem 1.4rem;
-    border-radius: 999px;
-    border: 1px solid var(--accent);
-    background: transparent;
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
-    cursor: pointer;
+}
+
+// When NOT scrolled - menu has its own capsule styling (already defined in .menu above)
+// No override needed - menu already has capsule styling
+
+// When scrolled - menu merges into container capsule (no separate border/background)
+.navbar.scrolled .menu {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0.5rem !important;
+  font-size: 0.85rem !important;
+  flex-wrap: nowrap !important;
+  overflow: visible !important;
+  flex-shrink: 1 !important;
+  min-width: 0 !important;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 0;
+
+  .navbar:not(.scrolled) & {
+    justify-self: end;
+  }
+
+  .navbar.scrolled & {
+    justify-self: auto;
+    gap: 0.5rem;
+  }
+
+  .login-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    background: #000000;
+    border: 1px solid #8b5cf6;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
     font-weight: 600;
-    transition: background 0.2s ease, transform 0.2s ease;
-
-    &:hover {
-      background: var(--accent);
-      color: white;
-      transform: translateY(-1px);
-    }
-  }
-
-  .theme-toggle {
-    display: flex;
-    align-items: center;
-  }
-
-  .theme-switch {
-    padding: 0.5rem;
-    background: rgba(107, 127, 215, 0.1);
-    border: 1px solid rgba(107, 127, 215, 0.3);
-    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
-    font-family: 'JetBrains Mono', monospace;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 0;
 
-    .theme-icon {
-      font-size: 1.2rem;
-      line-height: 1;
+    .navbar.scrolled & {
+      padding: 0.5rem 1.25rem !important;
+      font-size: 0.85rem !important;
+      gap: 0.5rem !important;
+    }
+
+    .login-logo {
+      width: 24px;
+      height: 24px;
+      display: block;
+      transition: all 0.3s ease;
+      filter: brightness(0) invert(1);
+      flex-shrink: 0;
+
+      .navbar.scrolled & {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    span {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100px;
+
+      .navbar.scrolled & {
+        max-width: 80px;
+      }
     }
 
     &:hover {
-      background: rgba(107, 127, 215, 0.2);
-      border-color: var(--accent);
-      transform: scale(1.1);
+      transform: translateY(-2px);
+      background: #1a1a1a;
+      border-color: #a78bfa;
+      color: #ffffff;
+
+      .login-logo {
+        transform: scale(1.1) rotate(5deg);
+      }
     }
 
     &:active {
-      transform: scale(0.95);
+      transform: translateY(-1px);
     }
   }
 }
 
-[data-theme="light"] .navbar {
-  background: rgba(255, 255, 255, 0.9);
-  border-bottom-color: rgba(107, 127, 215, 0.1);
-}
-
-[data-theme="light"] .navbar .products-menu .dropdown {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-}

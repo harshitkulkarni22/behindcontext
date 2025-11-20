@@ -3,7 +3,10 @@ BigQuery setup script for Hire-X.
 Creates necessary tables in BigQuery.
 """
 from google.cloud import bigquery
-from .config import settings
+try:
+    from app.core.config import settings
+except ImportError:
+    from app.core.config import settings
 import os
 
 def setup_bigquery():
@@ -63,6 +66,6 @@ if __name__ == "__main__":
     import sys
     import os
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from backend.config import settings
+    from app.core.config import settings
     setup_bigquery()
 

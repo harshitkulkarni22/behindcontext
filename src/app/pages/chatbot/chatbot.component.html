@@ -1,0 +1,393 @@
+<div class="chatbot-container">
+  <!-- Animated Background Waves -->
+  <div class="background-waves">
+    <svg class="bg-waves-svg" viewBox="-200 0 2880 1080" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="chatbotWaveGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#1e40af;stop-opacity:0.15" />
+          <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.12" />
+          <stop offset="100%" style="stop-color:#2563eb;stop-opacity:0.1" />
+        </linearGradient>
+        <linearGradient id="chatbotWaveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#2563eb;stop-opacity:0.1" />
+          <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.12" />
+          <stop offset="100%" style="stop-color:#1e40af;stop-opacity:0.15" />
+        </linearGradient>
+      </defs>
+      <path class="bg-wave bg-wave-1" d="M-200,300 Q280,200 760,300 T1720,300 T2680,300 L2680,1080 L-200,1080 Z" fill="url(#chatbotWaveGradient1)"/>
+      <path class="bg-wave bg-wave-2" d="M-200,400 Q280,300 760,400 T1720,400 T2680,400 L2680,1080 L-200,1080 Z" fill="url(#chatbotWaveGradient2)"/>
+      <path class="bg-wave bg-wave-3" d="M-200,500 Q280,400 760,500 T1720,500 T2680,500 L2680,1080 L-200,1080 Z" fill="url(#chatbotWaveGradient1)"/>
+    </svg>
+  </div>
+
+  <!-- Logo Header -->
+  <header class="chatbot-logo-header">
+    <div class="logo-container">
+      <div class="logo-section">
+        <img src="/assets/logo.svg" alt="BehindContext" class="chatbot-logo" />
+        <span class="product-name">Bring Your Own Knowledge</span>
+      </div>
+      <a routerLink="/" class="back-to-home-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Back to Homepage</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="chatbot-main">
+    <div class="chatbot-container-inner">
+      
+      <!-- Step 1: Business Profile -->
+      <section class="step-section" *ngIf="currentStep === 'profile'">
+        <div class="step-header">
+          <div class="step-indicator">
+            <div class="step-item active">
+              <div class="step-number">1</div>
+              <span>Business Profile</span>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <span>Upload and Train</span>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <span>Customization</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="step-title">Create your Chatbot</h2>
+          <p class="step-subtitle">Let's start by setting up your business profile</p>
+
+          <form class="profile-form" (ngSubmit)="onProfileSubmit()">
+            <div class="form-group">
+              <label for="business-name">Business name</label>
+              <input
+                type="text"
+                id="business-name"
+                [(ngModel)]="businessName"
+                name="businessName"
+                placeholder="Enter your business name"
+                required
+                class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="business-category">Business category</label>
+              <input
+                type="text"
+                id="business-category"
+                [(ngModel)]="businessCategory"
+                name="businessCategory"
+                placeholder="e.g., E-commerce, Healthcare, Education"
+                class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="website-url">Website URL (optional)</label>
+              <input
+                type="url"
+                id="website-url"
+                [(ngModel)]="websiteUrl"
+                name="websiteUrl"
+                placeholder="https://yourwebsite.com"
+                class="form-input">
+            </div>
+
+            <button type="submit" class="continue-btn">Continue</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Step 2: Upload and Train -->
+      <section class="step-section" *ngIf="currentStep === 'upload'">
+        <div class="step-header">
+          <div class="step-indicator">
+            <div class="step-item completed">
+              <div class="step-number">✓</div>
+              <span>Business Profile</span>
+            </div>
+            <div class="step-item active">
+              <div class="step-number">2</div>
+              <span>Upload and Train</span>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <span>Customization</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="step-title">Upload and Train</h2>
+          <p class="step-subtitle">Upload your business data to train your chatbot</p>
+
+          <div class="upload-section">
+            <div class="upload-zone"
+              [class.dragging]="isDragging"
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave()"
+              (drop)="onDrop($event)">
+              <input
+                type="file"
+                id="file-upload"
+                multiple
+                accept=".pdf,.doc,.docx,.txt,.csv"
+                (change)="onFileSelected($event)"
+                class="file-input">
+              <label for="file-upload" class="upload-label">
+                <div class="upload-icon">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                </div>
+                <div class="upload-text">
+                  <span class="upload-main-text">Drop files here or click to browse</span>
+                  <span class="upload-hint">Supports PDF, DOC, DOCX, TXT, and CSV files</span>
+                </div>
+              </label>
+            </div>
+
+            <div *ngIf="uploadedFiles.length > 0" class="files-list">
+              <div *ngFor="let file of uploadedFiles; let i = index" class="file-item">
+                <div class="file-icon">📄</div>
+                <div class="file-info">
+                  <span class="file-name">{{ file.name }}</span>
+                  <span class="file-size">{{ (file.size / 1024).toFixed(1) }} KB</span>
+                </div>
+                <button class="file-remove" (click)="removeFile(i)">×</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider">
+            <span>Or</span>
+          </div>
+
+          <div class="url-section">
+            <label for="website-url-train">Enter website URL</label>
+            <div class="url-input-group">
+              <input
+                type="url"
+                id="website-url-train"
+                [(ngModel)]="websiteUrl"
+                name="websiteUrlTrain"
+                placeholder="https://yourwebsite.com"
+                class="form-input">
+              <button
+                type="button"
+                class="train-btn"
+                (click)="startTraining()"
+                [disabled]="trainingStatus === 'training'">
+                <span *ngIf="trainingStatus === 'idle'">Start Training</span>
+                <span *ngIf="trainingStatus === 'training'">Training...</span>
+                <span *ngIf="trainingStatus === 'completed'">Training Complete</span>
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="trainingStatus === 'training'" class="training-progress">
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <p>Training your chatbot with AI...</p>
+          </div>
+
+          <button
+            *ngIf="trainingStatus === 'completed'"
+            class="continue-btn"
+            (click)="goToStep('customize')">
+            Continue to Customization
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 3: Customization -->
+      <section class="step-section" *ngIf="currentStep === 'customize'">
+        <div class="step-header">
+          <div class="step-indicator">
+            <div class="step-item completed">
+              <div class="step-number">✓</div>
+              <span>Business Profile</span>
+            </div>
+            <div class="step-item completed">
+              <div class="step-number">✓</div>
+              <span>Upload and Train</span>
+            </div>
+            <div class="step-item active">
+              <div class="step-number">3</div>
+              <span>Customization</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="step-title">Customize your Chatbot</h2>
+          <p class="step-subtitle">Personalize your chatbot's appearance and behavior</p>
+
+          <form class="customize-form" (ngSubmit)="onCustomizeSubmit()">
+            <div class="form-group">
+              <label for="chatbot-name">Chatbot Name</label>
+              <input
+                type="text"
+                id="chatbot-name"
+                [(ngModel)]="chatbotName"
+                name="chatbotName"
+                placeholder="My Assistant"
+                class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="welcome-message">Welcome Message</label>
+              <textarea
+                id="welcome-message"
+                [(ngModel)]="welcomeMessage"
+                name="welcomeMessage"
+                rows="3"
+                placeholder="Hello! How can I assist you today?"
+                class="form-textarea"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="primary-color">Primary Color</label>
+              <div class="color-input-group">
+                <input
+                  type="color"
+                  id="primary-color"
+                  [(ngModel)]="primaryColor"
+                  name="primaryColor"
+                  class="color-picker">
+                <input
+                  type="text"
+                  [(ngModel)]="primaryColor"
+                  name="primaryColorText"
+                  class="form-input color-text">
+              </div>
+            </div>
+
+            <button type="submit" class="continue-btn">Complete Setup</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Step 4: Dashboard -->
+      <section class="dashboard-section" *ngIf="currentStep === 'dashboard'">
+        <div class="dashboard-header-section">
+          <h1 class="dashboard-title">Dashboard</h1>
+          <div class="dashboard-actions">
+            <button class="deploy-btn" (click)="copySnippet()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Integration Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card highlight">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-content">
+              <div class="stat-value">{{ totalBots }}</div>
+              <div class="stat-label">Bots Created</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💬</div>
+            <div class="stat-content">
+              <div class="stat-value">{{ totalMessages }}</div>
+              <div class="stat-label">Messages</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+              <div class="stat-value">{{ accuracy }}%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deployment Section -->
+        <div class="deployment-card">
+          <h3 class="card-title">Add to Website</h3>
+          <p class="card-subtitle">Copy and paste this code into your website. The chatbot will appear in the bottom-right corner.</p>
+          <div class="snippet-container">
+            <pre class="snippet-code"><code>{{ deploymentSnippet }}</code></pre>
+            <button class="copy-btn" (click)="copySnippet()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy
+            </button>
+          </div>
+          <div class="snippet-info">
+            <p>💡 <strong>How it works:</strong> Paste this code before the closing <code>&lt;/body&gt;</code> tag on any webpage. The chatbot widget will automatically appear in the bottom-right corner.</p>
+          </div>
+        </div>
+
+        <!-- Leads Section -->
+        <div class="leads-section">
+          <div class="leads-header">
+            <h3 class="card-title">Leads</h3>
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                placeholder="Search leads..."
+                class="search-input">
+            </div>
+          </div>
+
+          <div class="leads-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th>Tags</th>
+                  <th>Last Activity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let lead of leads">
+                  <td>
+                    <div class="lead-name">
+                      <span class="lead-avatar">{{ lead.name.charAt(0) }}</span>
+                      {{ lead.name }}
+                    </div>
+                  </td>
+                  <td>{{ lead.phone }}</td>
+                  <td>
+                    <span class="status-badge" [class]="'status-' + lead.status.toLowerCase().replace(' ', '-')">
+                      {{ lead.status }}
+                    </span>
+                  </td>
+                  <td>{{ lead.tags }}</td>
+                  <td>{{ lead.lastActivity }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+

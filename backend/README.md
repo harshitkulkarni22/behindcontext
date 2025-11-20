@@ -2,157 +2,114 @@
 
 Python backend for Hire-X AI Resume Screening application.
 
-## Features
+## Project Structure
 
-- **Google OAuth2 SSO** - Single Sign-On with Google
-- User registration and authentication (email/password)
-- JWT token-based authentication
-- Password hashing with bcrypt
-- SQLite database (easily upgradeable to PostgreSQL)
-- CORS enabled for Angular frontend
-- RESTful API endpoints
-
-## Quick Setup (5 minutes)
-
-**Need Google OAuth credentials?** See `QUICK_START.md` for step-by-step instructions.
-
-**Or use the setup script:**
-```bash
-cd backend
-bash setup_env.sh
+```
+backend/
+├── app/                    # Application code
+│   ├── api/               # API routes and endpoints
+│   ├── core/              # Core functionality
+│   │   ├── config.py      # Configuration and settings
+│   │   ├── database.py    # Database connection and setup
+│   │   └── auth.py        # Authentication utilities (JWT, password hashing)
+│   ├── models/            # Database models
+│   │   └── models.py      # SQLAlchemy ORM models
+│   ├── schemas/           # Pydantic schemas
+│   │   └── schemas.py     # Request/response validation schemas
+│   ├── services/          # Business logic services
+│   │   ├── gemini_service.py    # Vertex AI Gemini integration
+│   │   └── google_oauth.py       # Google OAuth2 implementation
+│   └── utils/             # Utility functions
+│       ├── bigquery_setup.py     # BigQuery table setup
+│       └── check_setup.py        # Setup verification
+├── docs/                  # Documentation
+│   ├── README.md
+│   ├── QUICK_START.md
+│   ├── START_BACKEND.md
+│   ├── GOOGLE_CLOUD_SETUP.md
+│   └── ...
+├── scripts/               # Shell scripts
+│   ├── start_server.sh
+│   ├── setup_env.sh
+│   └── ...
+├── main.py               # FastAPI application entry point
+├── requirements.txt      # Python dependencies
+└── .env                  # Environment variables (create this)
 ```
 
-## Setup
+## Quick Start
 
-1. **Create a virtual environment:**
+1. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **Set up environment:**
+   ```bash
+   bash scripts/setup_env.sh
+   ```
+
+3. **Start the server:**
+   ```bash
+   bash scripts/start_server.sh
+   ```
+
+Or manually:
 ```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-2. **Install dependencies:**
-```bash
-pip install -r requirements.txt
-```
-
-3. **Configure Google OAuth:**
-   - See `QUICK_START.md` for getting credentials from Google Cloud
-   - Or run `bash setup_env.sh` to create `.env` file interactively
-
-4. **Run the server:**
-
-From the project root:
-```bash
-python -m backend.run
-```
-
-Or from the backend directory:
-```bash
-cd backend
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Or using Python module from project root:
-```bash
-python -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
-```
+## Documentation
+
+See `docs/` folder for detailed documentation:
+- `docs/QUICK_START.md` - Quick setup guide
+- `docs/START_BACKEND.md` - How to start the server
+- `docs/GOOGLE_CLOUD_SETUP.md` - Google Cloud setup
+- `docs/GET_CREDENTIALS.md` - Getting OAuth credentials
 
 ## API Endpoints
 
-### Health Check
 - `GET /` - API information
-- `GET /api/health` - Health check endpoint
+- `GET /api/health` - Health check
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+- `GET /api/auth/google/url` - Get Google OAuth URL
+- `POST /api/auth/google/verify` - Verify Google token
+- `GET /api/auth/me` - Get current user
+- `POST /api/analyze` - Analyze resumes with AI
 
-### Authentication
+## Features
 
-#### Google OAuth2 SSO (Recommended)
-- `GET /api/auth/google/url` - Get Google OAuth authorization URL
-- `POST /api/auth/google/verify` - Verify Google ID token and get JWT
-  - Body: `{ "token": "google-id-token" }`
-  - Returns: `{ "access_token": "...", "token_type": "bearer" }`
-- `POST /api/auth/google/callback` - OAuth callback handler (server-side flow)
-  - Query param: `code` (authorization code)
+- Google OAuth2 SSO
+- JWT token authentication
+- SQLite/BigQuery database support
+- **Vertex AI Gemini 2.0 Flash** integration for resume analysis
+- Resume analysis and matching
 
-#### Email/Password Authentication
-- `POST /api/auth/register` - Register a new user
-  - Body: `{ "email": "user@example.com", "full_name": "John Doe", "password": "password123" }`
-- `POST /api/auth/login` - Login and get access token
-  - Form data: `username` (email), `password`
-  - Returns: `{ "access_token": "...", "token_type": "bearer" }`
+## Gemini 2.0 Flash Setup
 
-#### User Management
-- `GET /api/auth/me` - Get current user info (requires authentication)
-- `POST /api/auth/logout` - Logout (client-side token removal)
+The backend uses Vertex AI Gemini 2.0 Flash to analyze resumes. Quick setup:
 
-## Google OAuth Setup
+1. **Install dependencies:**
+   ```bash
+   pip install google-cloud-aiplatform
+   ```
 
-**Quick Setup:**
-1. Run the setup helper: `./setup_google.sh` (or `bash setup_google.sh`)
-2. Follow the instructions to get Google OAuth credentials
-3. See `GOOGLE_SETUP.md` for detailed step-by-step guide
+2. **Authenticate with Google Cloud:**
+   ```bash
+   gcloud auth application-default login
+   gcloud config set project multipurpose-chatbot
+   ```
 
-**Required Environment Variables:**
-```env
-GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=your-client-secret
-GOOGLE_REDIRECT_URI=http://localhost:8000/api/auth/google/callback
-```
+3. **Enable Vertex AI API:**
+   ```bash
+   gcloud services enable aiplatform.googleapis.com
+   ```
 
-## Environment Variables
+4. **Test the integration:**
+   ```bash
+   python3 test_gemini.py
+   ```
 
-Create a `.env` file in the `backend` directory:
-
-```env
-# Google OAuth2 (Required for SSO)
-GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=your-client-secret
-GOOGLE_REDIRECT_URI=http://localhost:8000/api/auth/google/callback
-
-# Application Settings
-SECRET_KEY=your-secret-key-here
-DATABASE_URL=sqlite:///./hirex.db
-ACCESS_TOKEN_EXPIRE_MINUTES=1440
-CORS_ORIGINS=http://localhost:4200,http://localhost:4000
-```
-
-## Database
-
-The application uses SQLite by default. The database file `hirex.db` will be created automatically on first run.
-
-To use PostgreSQL instead, update `DATABASE_URL` in `.env`:
-```
-DATABASE_URL=postgresql://user:password@localhost/hirex
-```
-
-## Testing
-
-You can test the API using:
-
-1. **FastAPI Interactive Docs:**
-   - Visit `http://localhost:8000/docs` for Swagger UI
-   - Visit `http://localhost:8000/redoc` for ReDoc
-
-2. **cURL examples:**
-```bash
-# Register
-curl -X POST "http://localhost:8000/api/auth/register" \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","full_name":"Test User","password":"test123"}'
-
-# Login
-curl -X POST "http://localhost:8000/api/auth/login" \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "username=test@example.com&password=test123"
-
-# Get current user (replace TOKEN with actual token)
-curl -X GET "http://localhost:8000/api/auth/me" \
-  -H "Authorization: Bearer TOKEN"
-```
-
-## Security Notes
-
-- Passwords are hashed using bcrypt
-- JWT tokens expire after 24 hours (configurable)
-- CORS is configured for Angular frontend origins
-- Use environment variables for sensitive configuration in production
+See `docs/GEMINI_SETUP.md` for detailed instructions.
 

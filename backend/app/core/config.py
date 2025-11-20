@@ -7,7 +7,7 @@ from pathlib import Path
 
 class Settings(BaseSettings):
     # Application
-    APP_NAME: str = "Hire-X API"
+    APP_NAME: str = "Vector Match API"
     DEBUG: bool = False
     
     # Security
@@ -31,7 +31,12 @@ class Settings(BaseSettings):
     
     # Vertex AI Gemini
     GCP_PROJECT_ID: str = "multipurpose-chatbot"
-    GEMINI_MODEL: str = "gemini-2.0-flash-exp"  # or "gemini-2.0-flash-thinking-exp"
+    GEMINI_MODEL: str = "gemini-2.0-flash-exp"  # Gemini 2.0 Flash Experimental
+    GOOGLE_APPLICATION_CREDENTIALS: str = ""  # Path to service account key (optional, can use env var)
+    
+    # Resend Email API (free tier: 100 emails/day)
+    RESEND_API_KEY: str = ""  # Get from https://resend.com/api-keys
+    RESEND_SENDER_EMAIL: str = ""  # Verified email in Resend (or use recipient email for testing)
     
     # CORS
     CORS_ORIGINS: List[str] = [
@@ -42,8 +47,8 @@ class Settings(BaseSettings):
     ]
     
     class Config:
-        # Find .env file in backend directory (where this file is located)
-        backend_dir = Path(__file__).parent
+        # Find .env file in backend directory (2 levels up from app/core/)
+        backend_dir = Path(__file__).parent.parent.parent
         env_file = str(backend_dir / ".env")
         env_file_encoding = "utf-8"
         case_sensitive = True

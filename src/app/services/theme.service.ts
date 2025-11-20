@@ -8,8 +8,8 @@ export type Theme = 'light' | 'dark';
   providedIn: 'root'
 })
 export class ThemeService {
-  private themeKey = 'hirex_theme';
-  private currentThemeSubject = new BehaviorSubject<Theme>('dark');
+  private themeKey = 'vector_match_theme';
+  private currentThemeSubject = new BehaviorSubject<Theme>('light');
   public currentTheme$ = this.currentThemeSubject.asObservable();
   private isBrowser: boolean;
 
@@ -17,10 +17,10 @@ export class ThemeService {
     this.isBrowser = isPlatformBrowser(this.platformId);
     
     if (this.isBrowser) {
-      // Load saved theme or default to dark
+      // Load saved theme or default to light
       const savedTheme = localStorage.getItem(this.themeKey) as Theme;
-      const initialTheme = savedTheme || 'dark';
-      this.setTheme(initialTheme, false); // Don't save if it's the default
+      const initialTheme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'light';
+      this.setTheme(initialTheme, !!savedTheme); // Save if it was already saved, otherwise use default
     }
   }
 

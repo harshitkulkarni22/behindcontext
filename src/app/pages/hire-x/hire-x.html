@@ -6,18 +6,17 @@
     <p class="eyebrow">AI-powered resume screening</p>
 
     <h1>
-      Hire-X: Compare resumes with job descriptions
+      Vector Match: Compare resumes with job descriptions
       <span>to find perfect matches</span>.
     </h1>
 
     <p class="sub">
-      Hire-X uses deep NLP intelligence to compare resumes against job descriptions, 
+      Vector Match uses deep NLP intelligence to compare resumes against job descriptions, 
       understanding context and meaning—not just keywords—to identify the best candidates for your role.
     </p>
 
     <div class="buttons">
-      <button class="primary">Try Hire-X free</button>
-      <button class="secondary">Schedule demo</button>
+      <button class="primary" (click)="navigateToLogin()">Start Free Trial</button>
     </div>
   </div>
 </section>
@@ -37,7 +36,7 @@
     <div class="step">
       <div class="step-number">2</div>
       <h3>Upload candidate resumes</h3>
-      <p>Upload multiple resumes at once. Hire-X will analyze each one against your job description.</p>
+      <p>Upload multiple resumes at once. Vector Match will analyze each one against your job description.</p>
     </div>
     <div class="step">
       <div class="step-number">3</div>
@@ -47,69 +46,46 @@
   </div>
 </section>
 
-<section class="features">
-  <div class="section-heading">
-    <p class="eyebrow">Why Hire-X</p>
-    <h2>Intelligent matching that understands context</h2>
-  </div>
-
-  <div class="feature-grid">
-    <article>
-      <h3>Resume vs JD comparison</h3>
-      <p>Hire-X compares each resume against your job description, analyzing skills, experience, and qualifications to find the perfect matches. It goes beyond simple keyword matching to understand the full context.</p>
-    </article>
-    <article>
-      <h3>Context-aware analysis</h3>
-      <p>Our AI understands the meaning behind qualifications. It recognizes that "5 years of Python experience" matches "strong programming skills" even if the exact phrase isn't used.</p>
-    </article>
-    <article>
-      <h3>Ranked results with explanations</h3>
-      <p>Every candidate gets a fit score with detailed explanations. See exactly why each resume matches your requirements, making it easy to make informed hiring decisions.</p>
-    </article>
-    <article>
-      <h3>Fast and accurate</h3>
-      <p>Screen hundreds of resumes in minutes. Hire-X processes and analyzes each resume quickly while maintaining high accuracy in identifying the best candidates.</p>
-    </article>
-    <article>
-      <h3>Learn from feedback</h3>
-      <p>The system learns from your hiring decisions, continuously improving its matching accuracy for your specific roles and requirements.</p>
-    </article>
-    <article>
-      <h3>Secure and private</h3>
-      <p>Your data is encrypted and secure. We never share candidate information and comply with all privacy regulations.</p>
-    </article>
-  </div>
-</section>
-
-<section class="use-cases">
-  <div class="section-heading">
-    <p class="eyebrow">Perfect for</p>
-    <h2>Streamline your hiring process</h2>
-  </div>
-
-  <div class="use-case-grid">
-    <div class="use-case">
-      <h3>Recruiters</h3>
-      <p>Save hours of manual resume screening. Focus on interviewing the best candidates instead of reading through hundreds of resumes.</p>
+<section class="beta-launch">
+  <div class="beta-card">
+    <div class="beta-badge">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+      </svg>
+      <span>Beta Launch</span>
     </div>
-    <div class="use-case">
-      <h3>Hiring managers</h3>
-      <p>Get candidates that truly match your requirements. Understand why each candidate is a good fit before scheduling interviews.</p>
+    <h2>Limited Time Free Trial</h2>
+    <p class="beta-description">
+      We're launching Vector Match in beta! Get full access to all features during our beta launch.
+    </p>
+    <div class="beta-features">
+      <div class="beta-feature">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Unlimited resume uploads</span>
+      </div>
+      <div class="beta-feature">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Full AI analysis with Gemini 2.0</span>
+      </div>
+      <div class="beta-feature">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Candidate comparison tools</span>
+      </div>
+      <div class="beta-feature">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Export results (CSV, JSON)</span>
+      </div>
     </div>
-    <div class="use-case">
-      <h3>HR teams</h3>
-      <p>Scale your hiring process efficiently. Process large volumes of applications while maintaining quality and consistency.</p>
+    <div class="beta-cta">
+      <button class="primary" (click)="navigateToLogin()">Start Free Trial</button>
     </div>
-  </div>
-</section>
-
-<section class="cta-panel">
-  <div>
-    <h2>Ready to find the perfect candidates?</h2>
-    <p>Start using Hire-X today to compare resumes with job descriptions and surface the best matches. Get started with a free trial.</p>
-  </div>
-  <div class="cta-actions">
-    <button class="primary">Start free trial</button>
-    <button class="secondary">Schedule demo</button>
   </div>
 </section>

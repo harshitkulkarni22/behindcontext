@@ -4,9 +4,9 @@ from sqlalchemy.orm import sessionmaker
 import os
 
 try:
-    from .config import settings
+    from app.core.config import settings
 except ImportError:
-    from config import settings
+    from app.core.config import settings
 
 # Determine which database to use
 if settings.USE_BIGQUERY and settings.BIGQUERY_PROJECT_ID:

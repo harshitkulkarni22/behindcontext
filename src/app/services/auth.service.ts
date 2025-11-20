@@ -16,8 +16,8 @@ export interface User {
 })
 export class AuthService {
   private apiUrl = 'http://localhost:8000/api';
-  private tokenKey = 'hirex_token';
-  private userKey = 'hirex_user';
+  private tokenKey = 'vector_match_token';
+  private userKey = 'vector_match_user';
   private currentUserSubject = new BehaviorSubject<User | null>(this.getStoredUser());
   public currentUser$ = this.currentUserSubject.asObservable();
 
@@ -121,7 +121,7 @@ export class AuthService {
           localStorage.setItem(this.tokenKey, response.access_token);
         }
         await this.loadUser();
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/chatbot']);
       }
     } catch (error) {
       console.error('Google sign-in error:', error);
@@ -130,6 +130,11 @@ export class AuthService {
   }
 
   async loadUser(): Promise<User | null> {
+    // Check if we're in browser before accessing localStorage
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return null;
+    }
+
     const token = this.getToken();
     if (!token) {
       console.error('❌ No token found when loading user');

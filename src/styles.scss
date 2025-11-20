@@ -1,60 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Fira+Code:wght@400;500;600;700&display=swap');
 
 :root {
   color-scheme: dark;
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #1a1a1a;
-  --bg-tertiary: #0f0f0f;
+  /* Terminal Black Theme */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #1a1a1a;
   --text-main: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-muted: rgba(255, 255, 255, 0.5);
-  --accent: #6b7fd7;
-  --accent-light: #8b9eff;
-  --accent-pink: #e8b4d9;
-  --accent-lavender: #c8a8e9;
-  --accent-blue: #a8d5e2;
-  --terminal-green: #4ade80;
-  --terminal-cyan: #22d3ee;
-  --terminal-prompt: #6b7fd7;
+  --text-secondary: #e0e0e0;
+  --text-muted: #b0b0b0;
+  --accent: #ffffff;
+  --accent-light: #f0f0f0;
+  --accent-pink: #ffffff;
+  --accent-lavender: #ffffff;
+  --accent-blue: #ffffff;
+  --terminal-green: #ffffff;
+  --terminal-cyan: #ffffff;
+  --terminal-prompt: #ffffff;
+  --terminal-yellow: #ffffff;
+  --terminal-red: #ff0000;
   --logo-dark: #ffffff;
+  --error-color: #ff0000;
+  --error-bg: rgba(255, 0, 0, 0.1);
+  --terminal-bg: #000000;
+  --terminal-header-bg: #0a0a0a;
+  --terminal-body-bg: #000000;
+  --terminal-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  --terminal-border: 1px solid #ffffff;
+  --dropdown-bg: rgba(0, 0, 0, 0.98);
+  --dropdown-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  --dropdown-hover-bg: rgba(255, 255, 255, 0.1);
+  --login-bg: #000000;
+  --login-card-bg: rgba(10, 10, 10, 0.95);
+  --login-card-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  --login-btn-bg: var(--bg-tertiary);
+  --login-btn-hover-bg: var(--bg-secondary);
+  --gradient-purple: #ffffff;
+  --gradient-pink: #ffffff;
+  --gradient-start: rgba(255, 255, 255, 0.1);
+  --gradient-end: rgba(255, 255, 255, 0.1);
 }
 
-[data-theme="light"] {
-  color-scheme: light;
-  --bg-primary: #f8f9ff;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f0f4ff;
-  --text-main: #1a1a2e;
-  --text-secondary: rgba(26, 26, 46, 0.7);
-  --text-muted: rgba(26, 26, 46, 0.5);
-  --accent: #6b7fd7;
-  --accent-light: #8b9eff;
-  --accent-pink: #e8b4d9;
-  --accent-lavender: #c8a8e9;
-  --accent-blue: #a8d5e2;
-  --terminal-green: #4ade80;
-  --terminal-cyan: #22d3ee;
-  --terminal-prompt: #6b7fd7;
-  --logo-dark: #0a1a33;
-}
-
+[data-theme="light"],
 [data-theme="dark"] {
+  /* Force terminal black theme for all themes */
   color-scheme: dark;
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #1a1a1a;
-  --bg-tertiary: #0f0f0f;
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #1a1a1a;
   --text-main: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-muted: rgba(255, 255, 255, 0.5);
-  --accent: #6b7fd7;
-  --accent-light: #8b9eff;
-  --accent-pink: #e8b4d9;
-  --accent-lavender: #c8a8e9;
-  --accent-blue: #a8d5e2;
-  --terminal-green: #4ade80;
-  --terminal-cyan: #22d3ee;
-  --terminal-prompt: #6b7fd7;
+  --text-secondary: #e0e0e0;
+  --text-muted: #b0b0b0;
+  --accent: #ffffff;
+  --accent-light: #f0f0f0;
+  --accent-pink: #ffffff;
+  --accent-lavender: #ffffff;
+  --accent-blue: #ffffff;
+  --terminal-green: #ffffff;
+  --terminal-cyan: #ffffff;
+  --terminal-prompt: #ffffff;
+  --terminal-yellow: #ffffff;
+  --terminal-red: #ff0000;
   --logo-dark: #ffffff;
+  --error-color: #ff0000;
+  --error-bg: rgba(255, 0, 0, 0.1);
+  --terminal-bg: #000000;
+  --terminal-header-bg: #0a0a0a;
+  --terminal-body-bg: #000000;
+  --terminal-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  --terminal-border: 1px solid #ffffff;
+  --dropdown-bg: rgba(0, 0, 0, 0.98);
+  --dropdown-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  --dropdown-hover-bg: rgba(255, 255, 255, 0.1);
+  --login-bg: #000000;
+  --login-card-bg: rgba(10, 10, 10, 0.95);
+  --login-card-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  --login-btn-bg: var(--bg-tertiary);
+  --login-btn-hover-bg: var(--bg-secondary);
+  --gradient-purple: #ffffff;
+  --gradient-pink: #ffffff;
+  --gradient-start: rgba(255, 255, 255, 0.1);
+  --gradient-end: rgba(255, 255, 255, 0.1);
 }
 
 *,
@@ -66,40 +92,25 @@
 html,
 body {
   height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   margin: 0;
   padding: 0;
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
-  background: var(--bg-primary);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  background: #000000;
   background-attachment: fixed;
   background-size: 100% 100%;
   color: var(--text-main);
   line-height: 1.6;
   min-height: 100vh;
-  font-size: 15px;
+  font-size: 14px;
   position: relative;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-[data-theme="dark"] body {
-  background: #0a0a12;
-  background-image: 
-    linear-gradient(135deg, 
-      #0a0a12 0%, 
-      #1a0f1f 25%,
-      #0f0f1a 50%,
-      #1a0f1f 75%,
-      #0a0a12 100%
-    ),
-    linear-gradient(90deg, 
-      rgba(107, 127, 215, 0.15) 0%, 
-      rgba(139, 158, 255, 0.12) 25%,
-      rgba(200, 168, 233, 0.1) 50%,
-      rgba(139, 158, 255, 0.12) 75%,
-      rgba(107, 127, 215, 0.15) 100%
-    );
   
   &::before {
     content: '';
@@ -109,40 +120,43 @@ body {
     right: 0;
     bottom: 0;
     width: 100vw;
+    height: 100vh;
     background: 
       repeating-linear-gradient(
         0deg,
         transparent,
         transparent 2px,
-        rgba(107, 127, 215, 0.02) 2px,
-        rgba(107, 127, 215, 0.02) 4px
+        rgba(255, 255, 255, 0.02) 2px,
+        rgba(255, 255, 255, 0.02) 4px
       );
+    pointer-events: none;
+    z-index: 0;
+    animation: scanline 8s linear infinite;
+  }
+  
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: 
+      radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
   }
 }
 
-[data-theme="light"] body {
-  background: linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 50%, #fff0f8 100%);
-  
-  &::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100vw;
-    background: 
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(107, 127, 215, 0.02) 2px,
-        rgba(107, 127, 215, 0.02) 4px
-      );
-    pointer-events: none;
-    z-index: 0;
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100px);
   }
 }
 
@@ -150,4 +164,33 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+/* Terminal styling for all elements */
+* {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace !important;
+}
+
+p, span, div, a, button, input, textarea, select, label {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace !important;
+}
+
+/* Terminal scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e0e0e0;
 }

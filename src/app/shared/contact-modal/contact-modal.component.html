@@ -1,0 +1,86 @@
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closeModal()" aria-label="Close">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="modal-header">
+      <h2>Contact Us</h2>
+      <p>Get in touch with us. We'll respond as soon as possible.</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="contact-form" *ngIf="!submitSuccess">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="name"
+          name="name"
+          placeholder="Your name"
+          required
+          [disabled]="isSubmitting">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="your.email@example.com"
+          required
+          [disabled]="isSubmitting">
+      </div>
+
+      <div class="form-group">
+        <label for="description">Message *</label>
+        <textarea
+          id="description"
+          [(ngModel)]="description"
+          name="description"
+          placeholder="Tell us how we can help you..."
+          rows="6"
+          required
+          [disabled]="isSubmitting"></textarea>
+      </div>
+
+      <div class="form-error" *ngIf="submitError">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>{{ submitError }}</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="closeModal()" [disabled]="isSubmitting">
+          Cancel
+        </button>
+        <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">Send Message</span>
+          <span *ngIf="isSubmitting" class="loading">
+            <span class="spinner"></span>
+            Sending...
+          </span>
+        </button>
+      </div>
+    </form>
+
+    <div class="success-message" *ngIf="submitSuccess">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <h3>Message Sent!</h3>
+      <p>Thank you for contacting us. We'll get back to you soon.</p>
+    </div>
+  </div>
+</div>
+
+

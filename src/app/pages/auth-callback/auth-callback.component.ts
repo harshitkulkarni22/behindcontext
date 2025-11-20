@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -51,6 +51,12 @@ import { AuthService } from '../../services/auth.service';
       border-radius: 12px;
       text-align: center;
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      h2 {
+        color: #ffffff;
+        margin-top: 1rem;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+      }
     }
     .spinner {
       border: 4px solid #f3f3f3;
@@ -67,12 +73,15 @@ import { AuthService } from '../../services/auth.service';
     }
     .error-state {
       h2 {
-        color: #c33;
+        color: #ff6b6b;
         margin-bottom: 1rem;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
       }
       p {
-        color: #666;
+        color: #e0e0e0;
         margin-bottom: 1.5rem;
+        font-family: 'Inter', sans-serif;
       }
     }
     .retry-btn {
@@ -92,15 +101,19 @@ import { AuthService } from '../../services/auth.service';
 })
 export class AuthCallbackComponent implements OnInit {
   error: string | null = null;
+  private isBrowser: boolean;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private authService: AuthService
-  ) {}
+    private authService: AuthService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
 
   ngOnInit() {
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.subscribe(async (params) => {
       const token = params['token'];
       const error = params['error'];
       
@@ -111,30 +124,45 @@ export class AuthCallbackComponent implements OnInit {
       }
       
       if (token) {
+        if (!this.isBrowser) {
+          // SSR: Just redirect, client will handle token
+          return;
+        }
+
         console.log('✅ Token received:', token.substring(0, 20) + '...');
         
         // Store token using the auth service's token key
-        if (typeof window !== 'undefined' && window.localStorage) {
-          localStorage.setItem('hirex_token', token);
+        if (this.isBrowser && window.localStorage) {
+          localStorage.setItem('vector_match_token', token);
           console.log('✅ Token stored in localStorage');
           
           // Verify it was stored
-          const stored = localStorage.getItem('hirex_token');
+          const stored = localStorage.getItem('vector_match_token');
           if (!stored || stored !== token) {
             console.error('❌ Token storage verification failed');
             this.error = 'Failed to store authentication token';
             setTimeout(() => {
-              window.location.href = '/login';
+              if (this.isBrowser) {
+                window.location.href = '/login';
+              }
             }, 2000);
             return;
           }
           console.log('✅ Token storage verified');
         }
         
+        // Wait a moment for localStorage to be fully written
+        await new Promise(resolve => setTimeout(resolve, 200));
+        
         // Load user info and redirect
         console.log('🔄 Loading user info from backend...');
-        this.authService.loadUser().then((user) => {
+        try {
+          const user = await this.authService.loadUser();
           console.log('✅ User loaded successfully:', user?.email || 'No email');
+          
+          if (!user) {
+            throw new Error('No user data returned');
+          }
           
           // Verify authentication
           const isAuth = this.authService.isAuthenticated();
@@ -143,36 +171,42 @@ export class AuthCallbackComponent implements OnInit {
           console.log('🔍 Auth check - isAuthenticated:', isAuth);
           console.log('🔍 Auth check - storedUser:', storedUser?.email || 'None');
           
-          if (!isAuth || !storedUser) {
-            console.error('❌ Authentication verification failed');
-            console.error('   - isAuthenticated:', isAuth);
-            console.error('   - storedUser:', storedUser);
+          if (!isAuth) {
+            console.error('❌ Authentication check failed - not authenticated');
             this.error = 'Authentication verification failed. Please try again.';
             setTimeout(() => {
-              window.location.href = '/login';
+              if (this.isBrowser) {
+                window.location.href = '/login';
+              }
             }, 3000);
             return;
           }
           
-          console.log('✅ All checks passed, redirecting to dashboard...');
+          console.log('✅ All checks passed, redirecting to chatbot creation...');
           
           // Use window.location for a hard redirect to ensure clean state
           // Add a small delay to ensure everything is saved
           setTimeout(() => {
-            window.location.href = '/dashboard';
-          }, 500);
-        }).catch(err => {
+            if (this.isBrowser) {
+              window.location.href = '/chatbot';
+            }
+          }, 300);
+        } catch (err: any) {
           console.error('❌ Error loading user:', err);
           console.error('   Error details:', JSON.stringify(err, null, 2));
           this.error = `Failed to complete sign in: ${err?.error?.detail || err?.message || 'Unknown error'}. Please check if the backend is running.`;
           setTimeout(() => {
-            window.location.href = '/login';
+            if (this.isBrowser) {
+              window.location.href = '/login';
+            }
           }, 5000);
-        });
+        }
       } else {
         this.error = 'No token received from authentication';
         setTimeout(() => {
-          window.location.href = '/login';
+          if (this.isBrowser) {
+            window.location.href = '/login';
+          }
         }, 3000);
       }
     });

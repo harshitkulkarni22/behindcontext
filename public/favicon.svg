@@ -1,0 +1,22 @@
+<svg width="32" height="32" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6b7fd7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b9eff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Plain cloud with Material Design look, no shadow -->
+  <g>
+    <!-- Main cloud body -->
+    <ellipse cx="24" cy="28" rx="16" ry="10" fill="url(#cloudGradient)"/>
+    <!-- Left puff -->
+    <ellipse cx="11" cy="26" rx="8" ry="8" fill="url(#cloudGradient)"/>
+    <!-- Right puff -->
+    <ellipse cx="37" cy="26" rx="8" ry="8" fill="url(#cloudGradient)"/>
+    <!-- Top puff -->
+    <ellipse cx="24" cy="20" rx="12" ry="8" fill="url(#cloudGradient)"/>
+  </g>
+</svg>
+
+

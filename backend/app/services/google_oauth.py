@@ -4,9 +4,9 @@ Google OAuth2 authentication helper functions.
 import httpx
 from typing import Optional, Dict
 try:
-    from .config import settings
+    from app.core.config import settings
 except ImportError:
-    from config import settings
+    from app.core.config import settings
 
 
 async def get_google_user_info(access_token: str) -> Optional[Dict]:

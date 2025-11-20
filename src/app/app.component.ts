@@ -21,14 +21,14 @@ export class AppComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    // Initialize theme
-    this.themeService.setTheme(this.themeService.getCurrentTheme(), false);
+    // Theme is initialized by ThemeService from localStorage
+    // No need to force a theme here
     
-    // Hide navbar on dashboard page
+    // Hide navbar on chatbot page
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: any) => {
-      this.showNavbar = !event.url.includes('/dashboard');
+      this.showNavbar = !event.url.includes('/chatbot');
     });
   }
 }

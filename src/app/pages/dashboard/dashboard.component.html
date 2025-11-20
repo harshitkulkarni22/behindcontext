@@ -1,163 +1,172 @@
 <div class="dashboard-container">
-  <section class="hero">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-title">hire-x@dashboard:~</div>
-        <div class="user-info-header">
-          <img *ngIf="user?.picture" [src]="user.picture" alt="Profile" class="user-avatar-small">
-          <span class="user-name-small">{{ user?.full_name || 'User' }}</span>
-          <button class="logout-btn-small" (click)="logout()">exit</button>
+  <!-- Glow Effects -->
+  <div class="glow glow-left"></div>
+  <div class="glow glow-right"></div>
+
+  <!-- Logo Header -->
+  <header class="dashboard-logo-header">
+    <div class="logo-container">
+      <div class="logo-section">
+        <img src="/assets/logo.svg" alt="BehindContext" class="dashboard-logo" />
+        <span class="brand-name">BehindContext</span>
+        <span class="product-name">Bring Your Own Knowledge</span>
+      </div>
+      <a routerLink="/" class="back-to-dashboard-btn" title="Back to Homepage">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Back to Homepage</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <div class="dashboard-container-inner">
+      
+      <!-- Dashboard Header -->
+      <div class="dashboard-header-section">
+        <div>
+          <h1 class="dashboard-title">Knowledge Management</h1>
+          <p class="dashboard-subtitle">Manage your knowledge bases and deployed chatbots</p>
+        </div>
+        <div class="dashboard-actions">
+          <a routerLink="/chatbot" class="deploy-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Create New Chatbot
+          </a>
         </div>
       </div>
-      <div class="terminal-body">
-        <div class="terminal-line">
-          <span class="prompt">$</span>
-          <span class="command">cat welcome.txt</span>
-        </div>
-        <div class="terminal-output">
-          <p class="eyebrow">HIRE-X DASHBOARD</p>
-          <h1>
-            AI Resume Screening<br>
-            <span class="highlight">Terminal Interface</span>
-          </h1>
-          <p class="sub">
-            Upload job requirements and candidate resumes.<br>
-            Our AI will analyze and find the <strong class="code">perfect matches</strong>.
-          </p>
-        </div>
 
-        <div class="terminal-line">
-          <span class="prompt">$</span>
-          <span class="command">./input --job-description</span>
-        </div>
-        <div class="form-section terminal-form">
-          <label for="roles" class="terminal-label">
-            <span class="prompt">></span>
-            <span>Job Description & Requirements</span>
-          </label>
-          <textarea
-            id="roles"
-            [(ngModel)]="rolesAndResponsibilities"
-            placeholder="Paste job description here...
-• Job title and department
-• Required skills and qualifications
-• Years of experience needed
-• Responsibilities and duties
-• Education requirements"
-            rows="10"
-            class="terminal-textarea"></textarea>
-        </div>
-
-        <div class="terminal-line">
-          <span class="prompt">$</span>
-          <span class="command">./upload --resumes</span>
-        </div>
-        <div class="form-section terminal-form">
-          <label for="resume-upload" class="terminal-label">
-            <span class="prompt">></span>
-            <span>Upload Candidate Resumes</span>
-          </label>
-          <div class="terminal-upload-area">
-            <input
-              type="file"
-              id="resume-upload"
-              multiple
-              accept=".pdf,.doc,.docx,.txt"
-              (change)="onFileSelected($event)"
-              class="file-input">
-            <label for="resume-upload" class="terminal-upload-label">
-              <div class="upload-icon">📄</div>
-              <div class="upload-content">
-                <span class="upload-text">Click to upload or drag & drop</span>
-                <span class="upload-hint">PDF, DOC, DOCX, TXT files</span>
-              </div>
-            </label>
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card highlight">
+          <div class="stat-icon">🤖</div>
+          <div class="stat-content">
+            <div class="stat-value">{{ totalBots }}</div>
+            <div class="stat-label">Bots Created</div>
           </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div class="stat-content">
+            <div class="stat-value">{{ totalMessages }}</div>
+            <div class="stat-label">Total Messages</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-content">
+            <div class="stat-value">{{ accuracy }}%</div>
+            <div class="stat-label">Average Accuracy</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-content">
+            <div class="stat-value">{{ knowledgeBases.length }}</div>
+            <div class="stat-label">Knowledge Bases</div>
+          </div>
+        </div>
+      </div>
 
-          <div *ngIf="uploadedResumes.length > 0" class="terminal-file-list">
-            <div *ngFor="let file of uploadedResumes; let i = index" class="terminal-file-item">
-              <span class="file-prefix">[FILE]</span>
-              <span class="file-name">{{ file.name }}</span>
-              <span class="file-size">({{ (file.size / 1024).toFixed(1) }}KB)</span>
-              <button class="terminal-remove-btn" (click)="removeResume(i)" title="Remove">×</button>
+      <!-- Knowledge Bases Section -->
+      <div class="knowledge-section">
+        <div class="section-header">
+          <h2 class="section-title">Your Knowledge Bases</h2>
+          <a routerLink="/chatbot" class="add-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add Knowledge Base
+          </a>
+        </div>
+
+        <div class="knowledge-grid" *ngIf="knowledgeBases.length > 0">
+          <div *ngFor="let kb of knowledgeBases" class="knowledge-card">
+            <div class="knowledge-header">
+              <div class="knowledge-icon">📚</div>
+              <div class="knowledge-info">
+                <h3 class="knowledge-name">{{ kb.name }}</h3>
+                <p class="knowledge-description">{{ kb.description }}</p>
+              </div>
+            </div>
+            <div class="knowledge-stats">
+              <div class="knowledge-stat">
+                <span class="stat-label">Files</span>
+                <span class="stat-value">{{ kb.fileCount }}</span>
+              </div>
+              <div class="knowledge-stat">
+                <span class="stat-label">Size</span>
+                <span class="stat-value">{{ kb.size }}</span>
+              </div>
+              <div class="knowledge-stat">
+                <span class="stat-label">Status</span>
+                <span class="stat-value status-badge" [class]="'status-' + kb.status.toLowerCase()">
+                  {{ kb.status }}
+                </span>
+              </div>
+            </div>
+            <div class="knowledge-actions">
+              <button class="action-btn" (click)="viewKnowledgeBase(kb)">View Details</button>
+              <button class="action-btn secondary" (click)="editKnowledgeBase(kb)">Edit</button>
             </div>
           </div>
         </div>
 
-        <div class="terminal-line">
-          <span class="prompt">$</span>
-          <span class="command typing">./analyze --ai=gemini-2.0</span>
-          <span class="cursor" *ngIf="!isProcessing">█</span>
-        </div>
-        <div class="action-section terminal-action">
-          <button
-            class="terminal-btn"
-            (click)="processResumes()"
-            [disabled]="isProcessing || !rolesAndResponsibilities.trim() || uploadedResumes.length === 0">
-            <span *ngIf="!isProcessing" class="btn-content">
-              <span class="btn-prefix">[RUN]</span>
-              Analyze Resumes with AI (Gemini 2.0)
-            </span>
-            <span *ngIf="isProcessing" class="btn-content">
-              <span class="btn-prefix">[PROCESSING]</span>
-              Analyzing with AI...
-              <span class="spinner-dots">
-                <span>.</span><span>.</span><span>.</span>
-              </span>
-            </span>
-          </button>
-          <p class="terminal-hint" *ngIf="!isProcessing && rolesAndResponsibilities.trim() && uploadedResumes.length > 0">
-            > Ready to analyze {{ uploadedResumes.length }} resume{{ uploadedResumes.length > 1 ? 's' : '' }}
-          </p>
-        </div>
-
-        <div *ngIf="error" class="terminal-error">
-          <span class="error-prefix">[ERROR]</span>
-          {{ error }}
+        <div class="empty-state" *ngIf="knowledgeBases.length === 0">
+          <div class="empty-icon">📚</div>
+          <h3>No Knowledge Bases Yet</h3>
+          <p>Create your first knowledge base to power your chatbot</p>
+          <a routerLink="/chatbot" class="btn-primary">Create Knowledge Base</a>
         </div>
       </div>
-    </div>
 
-    <div *ngIf="results" class="results-terminal">
-      <div class="terminal-window">
-        <div class="terminal-header">
-          <div class="terminal-title">analysis-results@hire-x:~</div>
+      <!-- Active Chatbots Section -->
+      <div class="chatbots-section">
+        <div class="section-header">
+          <h2 class="section-title">Active Chatbots</h2>
         </div>
-        <div class="terminal-body">
-          <div class="terminal-line">
-            <span class="prompt">$</span>
-            <span class="command">cat results.json</span>
-          </div>
-          <div class="terminal-output">
-            <p class="eyebrow">ANALYSIS RESULTS</p>
-            <div class="candidates-list-terminal">
-              <div *ngFor="let candidate of results.candidates" class="candidate-terminal-card">
-                <div class="candidate-terminal-header">
-                  <h3 class="candidate-name">{{ candidate.name || 'Unknown Candidate' }}</h3>
-                  <span class="score-badge">MATCH: {{ candidate.score }}%</span>
-                </div>
-                <div class="candidate-terminal-info">
-                  <span class="info-prefix">[EMAIL]</span>
-                  <span>{{ candidate.email || 'Not provided' }}</span>
-                </div>
-                <div class="match-reasons-terminal">
-                  <div class="reasons-header">
-                    <span class="prompt">></span>
-                    <span>Match Reasons:</span>
-                  </div>
-                  <ul class="terminal-list">
-                    <li *ngFor="let reason of candidate.match_reasons">
-                      <span class="list-prefix">•</span>
-                      {{ reason }}
-                    </li>
-                  </ul>
-                </div>
+
+        <div class="chatbots-grid" *ngIf="activeChatbots.length > 0">
+          <div *ngFor="let bot of activeChatbots" class="chatbot-card">
+            <div class="chatbot-header">
+              <div class="chatbot-icon">🤖</div>
+              <div class="chatbot-info">
+                <h3 class="chatbot-name">{{ bot.name }}</h3>
+                <p class="chatbot-description">{{ bot.description }}</p>
               </div>
+            </div>
+            <div class="chatbot-stats">
+              <div class="chatbot-stat">
+                <span class="stat-label">Messages</span>
+                <span class="stat-value">{{ bot.messages }}</span>
+              </div>
+              <div class="chatbot-stat">
+                <span class="stat-label">Accuracy</span>
+                <span class="stat-value">{{ bot.accuracy }}%</span>
+              </div>
+            </div>
+            <div class="chatbot-actions">
+              <button class="action-btn" (click)="copyIntegrationCode(bot)">Copy Integration Code</button>
+              <button class="action-btn secondary" (click)="viewChatbotDetails(bot)">View Details</button>
             </div>
           </div>
         </div>
+
+        <div class="empty-state" *ngIf="activeChatbots.length === 0">
+          <div class="empty-icon">🤖</div>
+          <h3>No Active Chatbots</h3>
+          <p>Create and deploy your first chatbot to get started</p>
+          <a routerLink="/chatbot" class="btn-primary">Create Chatbot</a>
+        </div>
       </div>
+
     </div>
-  </section>
+  </main>
 </div>
-

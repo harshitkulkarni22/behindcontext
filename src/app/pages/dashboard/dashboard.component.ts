@@ -1,192 +1,133 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpClientModule, HttpHeaders } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
-interface GeminiResponse {
-  candidates: Array<{
-    name: string;
-    email: string;
-    score: number;
-    match_reasons: string[];
-  }>;
+interface KnowledgeBase {
+  id: string;
+  name: string;
+  description: string;
+  fileCount: number;
+  size: string;
+  status: string;
+}
+
+interface Chatbot {
+  id: string;
+  name: string;
+  description: string;
+  messages: number;
+  accuracy: number;
+  integrationCode: string;
 }
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule],
+  imports: [CommonModule, HttpClientModule, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
-  rolesAndResponsibilities: string = '';
-  uploadedResumes: File[] = [];
-  isProcessing = false;
-  results: GeminiResponse | null = null;
-  error: string | null = null;
   user: any = null;
+  
+  // Stats
+  totalBots = 0;
+  totalMessages = 0;
+  accuracy = 0;
+  
+  // Knowledge Bases
+  knowledgeBases: KnowledgeBase[] = [];
+  
+  // Active Chatbots
+  activeChatbots: Chatbot[] = [];
 
   constructor(
     private authService: AuthService,
     private http: HttpClient,
-    private router: Router
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+
   ngOnInit() {
-    console.log('📊 Dashboard component initialized');
-    
-    // Subscribe to user updates first
-    this.authService.currentUser$.subscribe(user => {
-      this.user = user;
-      if (user) {
-        console.log('✅ User updated in dashboard:', user.email);
-      } else {
-        console.log('⚠️ User is null in dashboard');
-      }
-    });
-    
-    // Check authentication and load user
-    const checkAndLoad = async () => {
-      const token = this.authService.getToken();
-      console.log('🔍 Checking authentication...');
-      console.log('   Token exists:', !!token);
-      
-      if (!token) {
-        console.log('❌ No token found, redirecting to login');
-        if (typeof window !== 'undefined') {
-          window.location.href = '/login';
-        }
-        return;
-      }
-      
-      const isAuth = this.authService.isAuthenticated();
-      console.log('   isAuthenticated:', isAuth);
-      
-      if (!isAuth) {
-        console.log('❌ Not authenticated, redirecting to login');
-        if (typeof window !== 'undefined') {
-          window.location.href = '/login';
-        }
-        return;
-      }
-      
-      // Try to load user
-      const storedUser = this.authService.getStoredUser();
-      if (storedUser) {
-        console.log('✅ User already in storage:', storedUser.email);
-        this.user = storedUser;
-        return;
-      }
-      
-      console.log('🔄 Loading user from backend...');
-      try {
-        const user = await this.authService.loadUser();
-        if (user) {
-          console.log('✅ User loaded successfully:', user.email);
-          this.user = user;
-        } else {
-          console.error('❌ No user returned');
-          if (typeof window !== 'undefined') {
-            window.location.href = '/login';
-          }
-        }
-      } catch (err: any) {
-        console.error('❌ Failed to load user:', err);
-        console.error('   Status:', err?.status);
-        console.error('   Message:', err?.message);
-        
-        // Only redirect if it's an auth error
-        if (err?.status === 401 || err?.status === 403) {
-          console.log('   Authentication error, redirecting to login');
-          if (typeof window !== 'undefined') {
-            window.location.href = '/login';
-          }
-        } else {
-          // Network error or other - show error but don't redirect immediately
-          this.error = 'Failed to load user data. Please refresh the page.';
-        }
-      }
-    };
-    
-    // Wait a moment for token to be available (in case we just came from callback)
-    setTimeout(() => {
-      checkAndLoad();
-    }, 500);
-  }
-
-  onFileSelected(event: any): void {
-    const files = event.target.files;
-    if (files && files.length > 0) {
-      this.uploadedResumes = Array.from(files);
-    }
-  }
-
-  removeResume(index: number): void {
-    this.uploadedResumes.splice(index, 1);
-  }
-
-  async processResumes(): Promise<void> {
-    if (!this.rolesAndResponsibilities.trim()) {
-      this.error = 'Please enter roles and responsibilities';
+    // Check authentication
+    if (!this.authService.isAuthenticated()) {
+      this.router.navigate(['/login']);
       return;
     }
 
-    if (this.uploadedResumes.length === 0) {
-      this.error = 'Please upload at least one resume';
-      return;
+    // Redirect directly to chatbot creation
+    this.router.navigate(['/chatbot']);
+  }
+
+  loadDashboardData() {
+    // Load stats from localStorage (demo data)
+    if (isPlatformBrowser(this.platformId)) {
+      const botsCount = localStorage.getItem('chatbot_count');
+      this.totalBots = botsCount ? parseInt(botsCount, 10) : 0;
     }
 
-    this.isProcessing = true;
-    this.error = null;
-    this.results = null;
+    // Load knowledge bases (demo data for now)
+    this.knowledgeBases = [
+      {
+        id: '1',
+        name: 'Product Documentation',
+        description: 'Complete product documentation and FAQs',
+        fileCount: 12,
+        size: '2.4 MB',
+        status: 'Active'
+      },
+      {
+        id: '2',
+        name: 'Company Knowledge Base',
+        description: 'Internal company policies and procedures',
+        fileCount: 8,
+        size: '1.8 MB',
+        status: 'Training'
+      }
+    ];
 
-    try {
-      // Read resume files
-      const resumeTexts = await Promise.all(
-        this.uploadedResumes.map(file => this.readFileAsText(file))
-      );
+    // Load active chatbots (demo data for now)
+    this.activeChatbots = [
+      {
+        id: '1',
+        name: 'Support Assistant',
+        description: 'Customer support chatbot',
+        messages: 1247,
+        accuracy: 92,
+        integrationCode: '<script>/* Integration code */</script>'
+      }
+    ];
 
-      // Call backend API which will use Vertex AI Gemini
-      const response = await this.http.post<GeminiResponse>(
-        'http://localhost:8000/api/analyze',
-        {
-          job_description: this.rolesAndResponsibilities,
-          resumes: resumeTexts.map((text, index) => ({
-            filename: this.uploadedResumes[index].name,
-            content: text
-          }))
-        },
-        {
-          headers: {
-            ...this.authService.getAuthHeaders(),
-            'Content-Type': 'application/json'
-          }
-        }
-      ).toPromise();
+    // Calculate stats
+    this.totalMessages = this.activeChatbots.reduce((sum, bot) => sum + bot.messages, 0);
+    this.accuracy = this.activeChatbots.length > 0
+      ? Math.round(this.activeChatbots.reduce((sum, bot) => sum + bot.accuracy, 0) / this.activeChatbots.length)
+      : 0;
+  }
 
-      this.results = response || null;
-    } catch (error: any) {
-      this.error = error.error?.detail || error.message || 'Failed to process resumes';
-      console.error('Error processing resumes:', error);
-    } finally {
-      this.isProcessing = false;
+  viewKnowledgeBase(kb: KnowledgeBase) {
+    // Navigate to knowledge base details
+    console.log('View knowledge base:', kb);
+  }
+
+  editKnowledgeBase(kb: KnowledgeBase) {
+    // Navigate to edit knowledge base
+    this.router.navigate(['/chatbot'], { queryParams: { kbId: kb.id } });
+  }
+
+  copyIntegrationCode(bot: Chatbot) {
+    if (isPlatformBrowser(this.platformId)) {
+      navigator.clipboard.writeText(bot.integrationCode).then(() => {
+        alert('Integration code copied to clipboard!');
+      });
     }
   }
 
-  private readFileAsText(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (e) => resolve(e.target?.result as string);
-      reader.onerror = reject;
-      reader.readAsText(file);
-    });
-  }
-
-  logout(): void {
-    this.authService.logout();
+  viewChatbotDetails(bot: Chatbot) {
+    // Navigate to chatbot details
+    this.router.navigate(['/chatbot'], { queryParams: { botId: bot.id } });
   }
 }
-

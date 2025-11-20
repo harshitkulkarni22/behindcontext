@@ -1,9 +1,9 @@
 from sqlalchemy import Column, Integer, String, Boolean, DateTime
 from sqlalchemy.sql import func
 try:
-    from .database import Base
+    from app.core.database import Base
 except ImportError:
-    from database import Base
+    from app.core.database import Base
 
 
 class User(Base):

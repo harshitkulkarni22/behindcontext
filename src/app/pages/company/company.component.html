@@ -1,0 +1,77 @@
+<section class="company-page">
+  <!-- Animated Background Waves -->
+  <div class="background-waves">
+    <svg class="bg-waves-svg" viewBox="-200 0 2880 1080" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="companyWaveGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#1e40af;stop-opacity:0.15" />
+          <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.12" />
+          <stop offset="100%" style="stop-color:#2563eb;stop-opacity:0.1" />
+        </linearGradient>
+        <linearGradient id="companyWaveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#2563eb;stop-opacity:0.1" />
+          <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.12" />
+          <stop offset="100%" style="stop-color:#1e40af;stop-opacity:0.15" />
+        </linearGradient>
+      </defs>
+      <path class="bg-wave bg-wave-1" d="M-200,300 Q280,200 760,300 T1720,300 T2680,300 L2680,1080 L-200,1080 Z" fill="url(#companyWaveGradient1)"/>
+      <path class="bg-wave bg-wave-2" d="M-200,400 Q280,300 760,400 T1720,400 T2680,400 L2680,1080 L-200,1080 Z" fill="url(#companyWaveGradient2)"/>
+      <path class="bg-wave bg-wave-3" d="M-200,500 Q280,400 760,500 T1720,500 T2680,500 L2680,1080 L-200,1080 Z" fill="url(#companyWaveGradient1)"/>
+    </svg>
+  </div>
+
+  <div class="company-container">
+    <!-- Header -->
+    <div class="company-header">
+      <p class="eyebrow">ABOUT US</p>
+      <h1 class="company-title">
+        Building AI products that <span class="highlight">understand context</span>
+      </h1>
+      <p class="company-subtitle">
+        BehindContext delivers intelligent AI solutions that go beyond keywords, 
+        understanding the deeper meaning and context in every interaction.
+      </p>
+    </div>
+
+    <!-- What We Do -->
+    <div class="what-we-do">
+      <h2 class="section-title">What We Do</h2>
+      <div class="description-card">
+        <p class="main-description">
+          We build AI-powered products that understand context, not just keywords. 
+          Our solutions help businesses make smarter decisions by analyzing meaning, 
+          relationships, and intent—transforming how you interact with data and customers.
+        </p>
+        <p class="secondary-description">
+          From resume screening to intelligent chatbots, we're creating the next generation 
+          of context-aware AI tools that truly understand what matters.
+        </p>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="products-section">
+      <h2 class="section-title">Our Products</h2>
+      <div class="products-grid">
+        <!-- Bring Your Own Knowledge -->
+        <div class="product-card">
+          <div class="product-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <line x1="8" y1="9" x2="16" y2="9"></line>
+              <line x1="8" y1="13" x2="14" y2="13"></line>
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+            </svg>
+          </div>
+          <h3 class="product-name">Bring Your Own Knowledge</h3>
+          <p class="product-description">
+            Create intelligent chatbots powered by your own data. Upload your knowledge base, customize your assistant, 
+            and deploy to your website with a simple code snippet. Your data, your control.
+          </p>
+          <a routerLink="/product/bring-your-own-knowledge" class="product-link">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

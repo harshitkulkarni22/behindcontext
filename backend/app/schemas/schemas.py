@@ -38,3 +38,9 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     user_id: Optional[int] = None
 
+
+class ContactRequest(BaseModel):
+    name: str
+    email: EmailStr
+    description: str
+

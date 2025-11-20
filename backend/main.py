@@ -6,21 +6,35 @@ from datetime import datetime, timedelta
 from typing import Optional
 import os
 
+import sys
+import os
+from pathlib import Path
+
+# Add backend directory to Python path so 'app' module can be found
+# This works whether running from backend/ or project root
+backend_dir = Path(__file__).parent.absolute()
+if str(backend_dir) not in sys.path:
+    sys.path.insert(0, str(backend_dir))
+
+# Set up Google Cloud credentials from .env before importing app modules
+# This ensures credentials are available when Vertex AI initializes
 try:
-    from .database import SessionLocal, engine, Base
-    from .models import User
-    from .schemas import UserCreate, UserLogin, Token, UserResponse, GoogleToken
-    from .auth import verify_password, get_password_hash, create_access_token, verify_token
-    from .config import settings
-    from .google_oauth import verify_google_token, get_google_oauth_url, get_google_tokens
-except ImportError:
-    # For direct execution
-    from database import SessionLocal, engine, Base
-    from models import User
-    from schemas import UserCreate, UserLogin, Token, UserResponse, GoogleToken
-    from auth import verify_password, get_password_hash, create_access_token, verify_token
-    from config import settings
-    from google_oauth import verify_google_token, get_google_oauth_url, get_google_tokens
+    from app.core.config import settings
+    if settings.GOOGLE_APPLICATION_CREDENTIALS and not os.getenv("GOOGLE_APPLICATION_CREDENTIALS"):
+        creds_path = settings.GOOGLE_APPLICATION_CREDENTIALS
+        if os.path.exists(creds_path):
+            os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = creds_path
+            print(f"✅ Set GOOGLE_APPLICATION_CREDENTIALS from config: {creds_path}")
+except Exception as e:
+    print(f"⚠️  Could not set credentials from config: {e}")
+
+from app.core.database import SessionLocal, engine, Base
+from app.models.models import User
+from app.schemas.schemas import UserCreate, UserLogin, Token, UserResponse, GoogleToken, ContactRequest
+from app.core.auth import verify_password, get_password_hash, create_access_token, verify_token
+from app.core.config import settings
+from app.services.google_oauth import verify_google_token, get_google_oauth_url, get_google_tokens
+from app.services.email_service import send_contact_email
 
 # Create database tables
 # For BigQuery, tables should be created via bigquery_setup.py
@@ -30,18 +44,15 @@ if not settings.USE_BIGQUERY:
 else:
     # Import and run BigQuery setup if using BigQuery
     try:
-        try:
-            from .bigquery_setup import setup_bigquery
-        except ImportError:
-            from bigquery_setup import setup_bigquery
+        from app.utils.bigquery_setup import setup_bigquery
         setup_bigquery()
     except Exception as e:
         print(f"Warning: BigQuery setup failed: {e}")
         print("Continuing with existing tables...")
 
 app = FastAPI(
-    title="Hire-X API",
-    description="Backend API for Hire-X AI Resume Screening",
+    title="Vector Match API",
+    description="Backend API for Vector Match AI Resume Screening",
     version="1.0.0"
 )
 
@@ -98,7 +109,7 @@ async def get_current_user(
 
 @app.get("/")
 async def root():
-    return {"message": "Hire-X API", "version": "1.0.0"}
+    return {"message": "Vector Match API", "version": "1.0.0"}
 
 
 @app.get("/api/health")
@@ -191,14 +202,30 @@ async def analyze_resumes(
     db: Session = Depends(get_db)
 ):
     """
-    Analyze resumes against job description using Vertex AI Gemini 2.0.
-    """
-    try:
-        from .gemini_service import analyze_with_gemini
-    except ImportError:
-        from gemini_service import analyze_with_gemini
+    Analyze resumes against job description using Vertex AI Gemini 2.0 Flash.
     
-    job_description = request_data.get("job_description", "")
+    Expected request body:
+    {
+        "job_description": "Job description text...",
+        "resumes": [
+            {
+                "filename": "resume.pdf",
+                "content": "Resume text content..."
+            }
+        ]
+    }
+    """
+    # Import services
+    try:
+        from app.services.gemini_service import analyze_with_gemini
+    except ImportError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Gemini service is not available. Please install: pip install google-cloud-aiplatform"
+        )
+    
+    # Validate input
+    job_description = request_data.get("job_description", "").strip()
     resumes = request_data.get("resumes", [])
     
     if not job_description:
@@ -207,19 +234,51 @@ async def analyze_resumes(
             detail="Job description is required"
         )
     
-    if not resumes:
+    if not resumes or len(resumes) == 0:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="At least one resume is required"
         )
     
+    # Validate resume structure
+    for i, resume in enumerate(resumes):
+        if not isinstance(resume, dict):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Resume {i+1} is not in the correct format"
+            )
+        if not resume.get("filename"):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Resume {i+1} is missing filename"
+            )
+        if not resume.get("content"):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Resume {i+1} has no content"
+            )
+    
     try:
+        # Call Gemini service
         results = await analyze_with_gemini(job_description, resumes)
+        
+        # Validate response structure
+        if not isinstance(results, dict) or "candidates" not in results:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Invalid response format from AI service"
+            )
+        
         return results
+        
+    except HTTPException:
+        raise
     except Exception as e:
+        error_msg = str(e)
+        print(f"❌ Error in analyze_resumes: {error_msg}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Error analyzing resumes: {str(e)}"
+            detail=f"Error analyzing resumes: {error_msg}"
         )
 
 
@@ -389,6 +448,59 @@ async def verify_google_id_token(token_data: GoogleToken, db: Session = Depends(
     access_token = create_access_token(data={"sub": str(user.id)})
 
     return Token(access_token=access_token, token_type="bearer")
+
+
+@app.get("/api/user/subscriptions")
+async def get_user_subscriptions(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """
+    Get user's subscribed products.
+    For now, returns default products. Can be extended to check actual subscriptions.
+    """
+    try:
+        # Default: All new users get Vector Match on free trial
+        products = [
+            {
+                "id": "vector-match",
+                "name": "Vector Match",
+                "description": "AI-powered resume screening and candidate matching",
+                "status": "trial",
+                "icon": "🎯",
+                "link": "/dashboard"
+            }
+        ]
+        
+        # TODO: In the future, query actual subscriptions from database
+        # For now, we'll return default products for all users
+        
+        return {"products": products}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to fetch subscriptions: {str(e)}"
+        )
+
+
+@app.post("/api/contact")
+async def contact_form(contact_data: ContactRequest):
+    """
+    Handle contact form submission and send email via SES.
+    """
+    try:
+        await send_contact_email(
+            name=contact_data.name,
+            email=contact_data.email,
+            description=contact_data.description,
+            recipient_email="harshitkulkarni22@gmail.com"
+        )
+        return {"message": "Contact form submitted successfully", "status": "success"}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)
+        )
 
 
 if __name__ == "__main__":
